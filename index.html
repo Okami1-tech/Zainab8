@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sarauniya 🌚💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#03050a;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+/* =========================
+   NIGHT SKY
+========================= */
+
+.sky{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #18203a 0%,
+            #090d19 42%,
+            #020307 100%
+        );
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.35;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.15}
+    to{opacity:.7}
+}
+
+/* Moon */
+
+.moon{
+    position:absolute;
+    top:9%;
+    right:12%;
+
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    background:#f5edda;
+
+    box-shadow:
+        0 0 20px rgba(255,244,210,.35),
+        0 0 60px rgba(255,244,210,.12);
+}
+
+.moon:after{
+    content:"";
+
+    position:absolute;
+
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    background:#090d19;
+
+    left:18px;
+    top:-8px;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro{
+    position:absolute;
+
+    top:13%;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    z-index:5;
+
+    transition:1s ease;
+}
+
+.intro .small{
+    color:#8792ad;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+
+.intro h1{
+    font-size:clamp(27px,8vw,43px);
+
+    text-shadow:
+        0 0 12px #c99aff,
+        0 0 30px #6f35a8;
+}
+
+.intro p{
+    margin-top:12px;
+
+    color:#aab0c1;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+/* =========================
+   DESK
+========================= */
+
+.study{
+    position:absolute;
+
+    left:50%;
+    top:53%;
+
+    transform:translate(-50%,-50%);
+
+    width:88%;
+    max-width:370px;
+
+    text-align:center;
+
+    z-index:6;
+
+    transition:1s ease;
+}
+
+/* Notebook */
+
+.notebook{
+    position:relative;
+
+    width:190px;
+    height:135px;
+
+    margin:0 auto 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7f3ea,
+            #dcd7ca
+        );
+
+    border-radius:7px;
+
+    transform:rotate(-3deg);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.5);
+
+    cursor:pointer;
+
+    transition:.4s ease;
+}
+
+.notebook:active{
+    transform:rotate(-3deg) scale(.96);
+}
+
+.notebook:before{
+    content:"";
+
+    position:absolute;
+
+    left:22px;
+    top:0;
+
+    width:2px;
+    height:100%;
+
+    background:#d58b8b;
+}
+
+.line{
+    position:absolute;
+
+    left:35px;
+
+    width:135px;
+
+    height:1px;
+
+    background:#9da8b8;
+    opacity:.45;
+}
+
+.line:nth-child(1){top:30px}
+.line:nth-child(2){top:50px}
+.line:nth-child(3){top:70px}
+.line:nth-child(4){top:90px}
+.line:nth-child(5){top:110px}
+
+.note-text{
+    position:absolute;
+
+    top:48px;
+    left:42px;
+
+    color:#27222b;
+
+    font-family:"Georgia",serif;
+
+    font-size:17px;
+
+    transform:rotate(-1deg);
+}
+
+/* Pencil */
+
+.pencil{
+    position:absolute;
+
+    width:115px;
+    height:10px;
+
+    background:#d9a441;
+
+    right:-35px;
+    bottom:10px;
+
+    transform:rotate(-35deg);
+
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
+}
+
+.pencil:before{
+    content:"";
+
+    position:absolute;
+
+    left:-12px;
+
+    border-top:5px solid transparent;
+    border-bottom:5px solid transparent;
+    border-right:12px solid #e0c39c;
+}
+
+.pencil:after{
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    width:16px;
+    height:10px;
+
+    background:#e77c8b;
+}
+
+/* =========================
+   STUDY BUTTON
+========================= */
+
+.study-button{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:9px;
+
+    padding:13px 23px;
+
+    border-radius:30px;
+
+    border:1px solid rgba(174,128,221,.45);
+
+    background:
+        rgba(128,75,170,.12);
+
+    color:#e5d7ee;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 20px rgba(138,43,226,.12);
+
+    transition:.3s;
+}
+
+.study-button:active{
+    transform:scale(.94);
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%) scale(.7);
+
+    width:88%;
+    max-width:370px;
+
+    text-align:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:15;
+
+    transition:1s ease;
+}
+
+.timer.show{
+    opacity:1;
+
+    pointer-events:auto;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+}
+
+.timer-circle{
+
+    width:180px;
+    height:180px;
+
+    margin:0 auto 28px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(199,125,255,.3);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(138,43,226,.15),
+            rgba(0,0,0,.3)
+        );
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    flex-direction:column;
+
+    box-shadow:
+        0 0 35px rgba(138,43,226,.15);
+}
+
+.timer-number{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    color:#eee;
+
+    text-shadow:
+        0 0 15px #a66bd4;
+}
+
+.timer-label{
+
+    margin-top:5px;
+
+    color:#91849b;
+
+    font-size:11px;
+
+    letter-spacing:2px;
+}
+
+.reason{
+
+    min-height:30px;
+
+    color:#cbb7d9;
+
+    font-family:Georgia,serif;
+
+    font-size:17px;
+
+    transition:.4s;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final{
+    position:fixed;
+
+    inset:0;
+
+    z-index:30;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:28px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #171b31,
+            #03050a 68%
+        );
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:scale(1.03);
+
+    transition:1.2s ease;
+}
+
+.final.show{
+    opacity:1;
+
+    pointer-events:auto;
+
+    transform:scale(1);
+}
+
+.final-content{
+    width:100%;
+    max-width:430px;
+}
+
+.final .small{
+    color:#9b8ba8;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+}
+
+.final h2{
+    font-size:clamp(28px,8vw,44px);
+
+    margin-bottom:23px;
+
+    text-shadow:
+        0 0 12px #c99aff,
+        0 0 30px #6f35a8;
+}
+
+.final p{
+    color:#e8e1eb;
+
+    font-family:Georgia,serif;
+
+    font-size:17px;
+
+    line-height:1.85;
+}
+
+.highlight{
+    color:#d0a3f2;
+}
+
+.queen{
+    margin-top:23px;
+
+    color:#d1a4f5;
+
+    font-size:18px;
+}
+
+.close{
+    margin-top:27px;
+
+    padding:11px 22px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(157,78,221,.5);
+
+    background:rgba(157,78,221,.1);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* =========================
+   FLOATING
+========================= */
+
+.float{
+    position:fixed;
+
+    z-index:50;
+
+    pointer-events:none;
+
+    animation:rise 3s ease-out forwards;
+}
+
+@keyframes rise{
+
+    0%{
+        opacity:0;
+
+        transform:
+            translateY(0)
+            scale(.4);
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+            translateY(-230px)
+            scale(1.25)
+            rotate(20deg);
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky">
+
+    <div class="moon"></div>
+
+</div>
+
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+    <div class="small">
+        A LITTLE MIDNIGHT NOTE
+    </div>
+
+    <h1>
+        For My Sarauniya 🌚💜
+    </h1>
+
+    <p>
+        You said you don't want to distract me...
+    </p>
+
+</div>
+
+
+<!-- STUDY SCENE -->
+
+<div class="study" id="study">
+
+    <div
+        class="notebook"
+        onclick="startStudy()"
+    >
+
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+
+        <div class="note-text">
+            STA 121 📚
+        </div>
+
+        <div class="pencil"></div>
+
+    </div>
+
+
+    <button
+        class="study-button"
+        onclick="startStudy()"
+    >
+        📚 Start studying
+    </button>
+
+</div>
+
+
+<!-- TIMER -->
+
+<div class="timer" id="timer">
+
+    <div class="timer-circle">
+
+        <div
+            class="timer-number"
+            id="number"
+        >
+            7
+        </div>
+
+        <div class="timer-label">
+            FOCUS
+        </div>
+
+    </div>
+
+    <div
+        class="reason"
+        id="reason"
+    >
+        Keep your promise. 💜
+    </div>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div class="final" id="final">
+
+    <div class="final-content">
+
+        <div class="small">
+            ONE THING I WANT YOU TO KNOW
+        </div>
+
+        <h2>
+            You Don't Distract Me. 💜
+        </h2>
+
+        <p>
+
+            You motivate me.
+
+            <br><br>
+
+            Whenever I tell you I'll study,
+            I actually do it because I told you
+            I would.
+
+            <br><br>
+
+            That's the kind of
+            <span class="highlight">
+                positive impact
+            </span>
+            you have on my life.
+
+            <br><br>
+
+            So when you tell me,
+            <em>“I don't want to distract you
+            from studying,”</em>
+
+            <br><br>
+
+            just know that sometimes
+            the person who reminds you
+            to keep going...
+
+            <br>
+
+            is part of the reason
+            you keep going.
+
+        </p>
+
+        <div class="queen">
+            Thank you for being my motivation,
+            my blessing, and my Queen. 👑💜
+        </div>
+
+        <button
+            class="close"
+            onclick="location.reload()"
+        >
+            🌚💜
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   STARS
+========================= */
+
+for(let i=0;i<70;i++){
+
+    const star=
+        document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=
+        Math.random()*100+"%";
+
+    star.style.top=
+        Math.random()*100+"%";
+
+    star.style.animationDelay=
+        Math.random()*2+"s";
+
+    document.getElementById("sky")
+        .appendChild(star);
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+let started=false;
+
+
+function startStudy(){
+
+    if(started) return;
+
+    started=true;
+
+    document
+        .getElementById("study")
+        .style.opacity="0";
+
+    document
+        .getElementById("study")
+        .style.pointerEvents="none";
+
+    document
+        .getElementById("intro")
+        .style.opacity="0";
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("timer")
+            .classList.add("show");
+
+        runTimer();
+
+    },600);
+
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+const reasons=[
+
+    "Keep your promise. 💜",
+
+    "She believes in you.",
+
+    "Stay focused. 📚",
+
+    "Make her proud.",
+
+    "One page at a time.",
+
+    "You're capable of this.",
+
+    "Now go make it count. 👑"
+
+];
+
+
+function runTimer(){
+
+    let count=7;
+
+    const number=
+        document.getElementById("number");
+
+    const reason=
+        document.getElementById("reason");
+
+
+    let index=0;
+
+    reason.textContent=
+        reasons[0];
+
+
+    const interval=
+        setInterval(()=>{
+
+            count--;
+
+            number.textContent=
+                count;
+
+
+            if(index<reasons.length-1){
+
+                index++;
+
+                reason.style.opacity="0";
+
+                setTimeout(()=>{
+
+                    reason.textContent=
+                        reasons[index];
+
+                    reason.style.opacity="1";
+
+                },150);
+
+            }
+
+
+            if(count<=0){
+
+                clearInterval(interval);
+
+                setTimeout(showFinal,500);
+
+            }
+
+        },1000);
+
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+function showFinal(){
+
+    document
+        .getElementById("timer")
+        .classList.remove("show");
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("final")
+            .classList.add("show");
+
+        createParticles();
+
+    },600);
+
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+function createParticles(){
+
+    const emojis=[
+        "💜",
+        "📚",
+        "✨",
+        "👑",
+        "💜",
+        "🌚"
+    ];
+
+
+    for(let i=0;i<28;i++){
+
+        setTimeout(()=>{
+
+            const p=
+                document.createElement("div");
+
+            p.className="float";
+
+            p.textContent=
+                emojis[
+                    Math.floor(
+                        Math.random()*emojis.length
+                    )
+                ];
+
+            p.style.left=
+                (5+Math.random()*90)+"%";
+
+            p.style.top=
+                (55+Math.random()*30)+"%";
+
+            p.style.fontSize=
+                (12+Math.random()*18)+"px";
+
+            document.body.appendChild(p);
+
+            setTimeout(()=>p.remove(),3000);
+
+        },i*60);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
